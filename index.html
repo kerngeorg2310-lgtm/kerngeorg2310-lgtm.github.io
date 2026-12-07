@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOXING WORLD | Die Welt des Boxens</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #080808;
+    border-bottom: 2px solid #d71920;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: white;
+    font-size: 27px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #e21b23;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover,
+nav a.active {
+    color: #ed2028;
+}
+
+.page {
+    display: none;
+    min-height: 80vh;
+    animation: appear .5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 9%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.95), rgba(0,0,0,.48)),
+    url("https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=1800&q=85")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    color: #ed2028;
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    background: #df1c25;
+    color: white;
+    padding: 14px 27px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: #a90d14;
+    transform: translateY(-3px);
+}
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 65px 0;
+}
+
+.section-title {
+    font-size: 36px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.section-title span {
+    color: #ed2028;
+}
+
+.section-description {
+    color: #aaa;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #1b1b1b;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #e21b23;
+    box-shadow: 0 10px 30px rgba(220,20,30,.15);
+}
+
+.card img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+    background: #292929;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    color: #ff454d;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.news-card img {
+    height: 210px;
+}
+
+.fight-card img {
+    height: 230px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 7px;
+    background: #292929;
+    transition: .3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.025);
+}
+
+.rules-list {
+    display: grid;
+    gap: 17px;
+}
+
+.rule {
+    background: #1b1b1b;
+    border-left: 4px solid #e21b23;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.rule h3 {
+    margin-bottom: 8px;
+}
+
+.rule p {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.info-box {
+    margin-top: 35px;
+    padding: 25px;
+    background: #1b1b1b;
+    border-radius: 8px;
+    border: 1px solid #333;
+}
+
+.info-box h3 {
+    color: #ed2028;
+    margin-bottom: 12px;
+}
+
+.info-box p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+footer {
+    background: #080808;
+    border-top: 2px solid #d71920;
+    text-align: center;
+    padding: 30px 15px;
+    color: #888;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: white;
+}
+
+.no-image {
+    height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #292929;
+    color: #aaa;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 700px) {
+    header {
+        justify-content: center;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 55px 7%;
+    }
+
+    .container {
+        width: 90%;
+        padding: 45px 0;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="#home" class="logo">BOXING <span>WORLD</span></a>
+
+    <nav>
+        <a href="#home" data-page="home">Startseite</a>
+        <a href="#boxer" data-page="boxer">Boxer</a>
+        <a href="#news" data-page="news">News</a>
+        <a href="#fights" data-page="fights">Kämpfe</a>
+        <a href="#gallery" data-page="gallery">Galerie</a>
+        <a href="#rules" data-page="rules">Regeln</a>
+    </nav>
+</header>
+
+
+<!-- STARTSEITE -->
+<section class="page active" id="home">
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Willkommen in der Welt des <span>Boxens</span></h1>
+
+            <p>
+                Entdecke die Geschichte des Boxsports, lerne
+                legendäre Boxer kennen und erfahre mehr über
+                berühmte Kämpfe, Training und Regeln.
+            </p>
+
+            <a href="#boxer" class="main-button">Boxer entdecken</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Die Welt des <span>Boxsports</span></h2>
+
+        <p class="section-description">
+            Boxen ist eine der bekanntesten Kampfsportarten der Welt.
+            Es verbindet Technik, Ausdauer, Konzentration und Disziplin.
+            Auf BOXING WORLD findest du Informationen über bekannte
+            Sportler und die Geschichte des Boxens.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <img
+                    src="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=800&q=85"
+                    alt="Boxtraining"
+                    onerror="this.outerHTML='<div class=no-image>Boxtraining</div>'">
+
+                <div class="card-content">
+                    <h3>Training</h3>
+                    <p>
+                        Boxtraining verbessert Koordination,
+                        Ausdauer und Konzentration.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img
+                    src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=800&q=85"
+                    alt="Boxring"
+                    onerror="this.outerHTML='<div class=no-image>Boxring</div>'">
+
+                <div class="card-content">
+                    <h3>Der Boxring</h3>
+                    <p>
+                        Im Ring treten zwei Boxer nach festgelegten
+                        Regeln gegeneinander an.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img
+                    src="https://images.unsplash.com/photo-1583473848882-f9a5bc7fd2ee?auto=format&fit=crop&w=800&q=85"
+                    alt="Boxhandschuhe"
+                    onerror="this.outerHTML='<div class=no-image>Boxhandschuhe</div>'">
+
+                <div class="card-content">
+                    <h3>Ausrüstung</h3>
+                    <p>
+                        Handschuhe, Bandagen und Zahnschutz
+                        gehören zur Boxausrüstung.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- BOXER -->
+<section class="page" id="boxer">
+    <div class="container">
+
+        <h2 class="section-title">Legendäre <span>Boxer</span></h2>
+
+        <p class="section-description">
+            Vier bekannte Persönlichkeiten aus der Geschichte
+            des professionellen Boxsports.
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Mike_Tyson_the_most_iconic_photo.jpg"
+                    alt="Mike Tyson"
+                    onerror="this.outerHTML='<div class=no-image>Foto von Mike Tyson konnte nicht geladen werden</div>'">
+
+                <div class="card-content">
+                    <span class="tag">Schwergewicht</span>
+                    <h3>Mike Tyson</h3>
+                    <p>
+                        Mike Tyson ist ein ehemaliger amerikanischer
+                        Schwergewichtsboxer. Er wurde 1986 im Alter
+                        von 20 Jahren der jüngste Schwergewichtsweltmeister
+                        der Boxgeschichte.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Muhammad_Ali_NYWTS.jpg"
+                    alt="Muhammad Ali"
+                    onerror="this.outerHTML='<div class=no-image>Foto von Muhammad Ali konnte nicht geladen werden</div>'">
+
+                <div class="card-content">
+                    <span class="tag">Schwergewicht</span>
+                    <h3>Muhammad Ali</h3>
+                    <p>
+                        Muhammad Ali war einer der berühmtesten
+                        Boxer aller Zeiten. Er gewann dreimal
+                        die Weltmeisterschaft im Schwergewicht.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Floyd_Mayweather,_Jr._cropped.jpg"
+                    alt="Floyd Mayweather"
+                    onerror="this.outerHTML='<div class=no-image>Foto von Floyd Mayweather konnte nicht geladen werden</div>'">
+
+                <div class="card-content">
+                    <span class="tag">Mehrere Gewichtsklassen</span>
+                    <h3>Floyd Mayweather</h3>
+                    <p>
+                        Floyd Mayweather ist ein ehemaliger
+                        amerikanischer Profiboxer. Er beendete
+                        seine Profikarriere mit 50 Siegen und
+                        keiner Niederlage.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Oleksandr_Usyk.jpg"
+                    alt="Oleksandr Usyk"
+                    onerror="this.outerHTML='<div class=no-image>Foto von Oleksandr Usyk konnte nicht geladen werden</div>'">
+
+                <div class="card-content">
+                    <span class="tag">Schwergewicht</span>
+                    <h3>Oleksandr Usyk</h3>
+                    <p>
+                        Oleksandr Usyk ist ein ukrainischer
+                        Profiboxer. Er wurde Weltmeister im
+                        Cruisergewicht und Schwergewicht.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- NEWS -->
+<section class="page" id="news">
+    <div class="container">
+
+        <h2 class="section-title">Boxing <span>News</span></h2>
+
+        <p class="section-description">
+            Interessante Themen und Entwicklungen aus der Welt
+            des Boxsports.
+        </p>
+
+        <div class="cards">
+
+            <div class="card news-card">
+                <img
+                    src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=800&q=85"
+                    alt="Boxring"
+                    onerror="this.outerHTML='<div class=no-image>Boxring</div>'">
+
+                <div class="card-content">
+                    <span class="tag">Boxsport</span>
+                    <h3>Die Faszination des Boxens</h3>
+                    <p>
+                        Boxen begeistert Millionen Menschen.
+                        Große Kämpfe und bekannte Sportler machen
+                        den Sport weltweit populär.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card news-card">
+                <img
+                    src="https://images.unsplash.com/photo-1583473848882-f9a5bc7fd2ee?auto=format&fit=crop&w=800&q=85"
+                    alt="Boxhandschuhe"
+                    onerror="this.outerHTML='<div class=no-image>Boxhandschuhe</div>'">
+
+                <div class="card-content">
+                    <span class="tag">Training</span>
+                    <h3>Vorbereitung auf einen Kampf</h3>
+                    <p>
+                        Eine gute Vorbereitung besteht aus
+                        Techniktraining, Kondition und
+                        ausreichender Erholung.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card news-card">
+                <img
+                    src="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=800&q=85"
+                    alt="Fitness und Training"
+                    onerror="this.outerHTML='<div class=no-image>Training</div>'">
+
+                <div class="card-content">
+                    <span class="tag">Fitness</span>
+                    <h3>Fitness im Boxsport</h3>
+                    <p>
+                        Kraft, Schnelligkeit und Ausdauer
+                        spielen im Boxsport eine wichtige Rolle.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info-box">
+            <h3>Hinweis</h3>
+            <p>
+                Diese News-Seite enthält allgemeine Beispielartikel
+                und keine aktuellen Nachrichtenmeldungen.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- KÄMPFE -->
+<section class="page" id="fights">
+    <div class="container">
+
+        <h2 class="section-title>Berühmte <span>Kämpfe</span></h2>
+
+        <p class="section-description">
+            Einige der bekanntesten Begegnungen der Boxgeschichte.
+        </p>
+
+        <div class="cards">
+
+            <div class="card fight-card">
+                <img
+                    src="https://commons.wikimedia.org/wiki/Special:FilePath/Muhammad_Ali_vs_J%C3%BCrgen_Blin_-_1.jpg"
+                    alt="Muhammad Ali gegen Jürgen Blin"
+                    onerror="this.outerHTML='<div class=no-image>Ali gegen Jürgen Blin</div>'">
+
+                <div class="card-content">
+                    <span class="tag">26. Dezember 1971</span>
+                    <h3>Muhammad Ali vs. Jürgen Blin</h3>
+                    <p>
+                        Muhammad Ali gewann den Kampf gegen
+                        Jürgen Blin in Zürich durch technischen K.o.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card fight-card">
+                <div class="no-image">Mike Tyson vs. Evander Holyfield</div>
+                <div class="card-content">
+                    <span class="tag">28. Juni 1997</span>
+                    <h3>Mike Tyson vs. Evander Holyfield</h3>
+                    <p>
+                        Ein berühmter Rückkampf zwischen zwei
+                        bekannten Schwergewichtsboxern.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card fight-card">
+                <div class="no-image">Floyd Mayweather vs. Manny Pacquiao</div>
+                <div class="card-content">
+                    <span class="tag">2. Mai 2015</span>
+                    <h3>Mayweather vs. Pacquiao</h3>
+                    <p>
+                        Einer der meist erwarteten Boxkämpfe
+                        der modernen Boxgeschichte.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card fight-card">
+                <div class="no-image">Oleksandr Usyk vs. Tyson Fury</div>
+                <div class="card-content">
+                    <span class="tag">18. Mai 2024</span>
+                    <h3>Usyk vs. Fury</h3>
+                    <p>
+                        Oleksandr Usyk besiegte Tyson Fury
+                        und wurde unangefochtener Weltmeister
+                        im Schwergewicht.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- GALERIE -->
+<section class="page" id="gallery">
+    <div class="container">
+
+        <h2 class="section-title">Boxing <span>Galerie</span></h2>
+
+        <p class="section-description">
+            Eindrücke aus dem Training und der Welt des Boxsports.
+        </p>
+
+        <div class="gallery-grid">
+
+            <img
+                src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=900&q=85"
+                alt="Boxring"
+                onerror="this.style.display='none'">
+
+            <img
+                src="https://images.unsplash.com/photo-1583473848882-f9a5bc7fd2ee?auto=format&fit=crop&w=900&q=85"
+                alt="Boxhandschuhe"
+                onerror="this.style.display='none'">
+
+            <img
+                src="https://images.unsplash.com/photo-1517438322307-e67111335449?auto=format&fit=crop&w=900&q=85"
+                alt="Training"
+                onerror="this.style.display='none'">
+
+            <img
+                src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=900&q=85"
+                alt="Sporttraining"
+                onerror="this.style.display='none'">
+
+            <img
+                src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85"
+                alt="Fitness"
+                onerror="this.style.display='none'">
+
+            <img
+                src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=85"
+                alt="Fitnessstudio"
+                onerror="this.style.display='none'">
+
+        </div>
+    </div>
+</section>
+
+
+<!-- REGELN -->
+<section class="page" id="rules">
+    <div class="container">
+
+        <h2 class="section-title">Die <span>Boxregeln</span></h2>
+
+        <p class="section-description">
+            Die wichtigsten Grundlagen des professionellen Boxens.
+        </p>
+
+        <div class="rules-list">
+
+            <div class="rule">
+                <h3>1. Runden</h3>
+                <p>
+                    Ein Profiboxkampf besteht normalerweise aus
+                    mehreren Runden. Eine Runde dauert meistens
+                    drei Minuten.
+                </p>
+            </div>
+
+            <div class="rule">
+                <h3>2. Punkte</h3>
+                <p>
+                    Die Punktrichter bewerten unter anderem
+                    saubere Treffer, effektives Boxen und
+                    die Leistung während der Runde.
+                </p>
+            </div>
+
+            <div class="rule">
+                <h3>3. Fouls</h3>
+                <p>
+                    Verboten sind beispielsweise Schläge unter
+                    die Gürtellinie, Kopfstöße und das Schlagen
+                    eines bereits am Boden liegenden Gegners.
+                </p>
+            </div>
+
+            <div class="rule">
+                <h3>4. Knockout</h3>
+                <p>
+                    Ein Knockout liegt vor, wenn ein Boxer nach
+                    einem Niederschlag nicht rechtzeitig
+                    weiterkämpfen kann.
+                </p>
+            </div>
+
+            <div class="rule">
+                <h3>5. Ausrüstung</h3>
+                <p>
+                    Boxer tragen Boxhandschuhe und einen
+                    Zahnschutz. Je nach Wettbewerb gelten
+                    weitere Ausrüstungsvorschriften.
+                </p>
+            </div>
+
+            <div class="rule">
+                <h3>6. Ringrichter</h3>
+                <p>
+                    Der Ringrichter achtet auf die Einhaltung
+                    der Regeln und kann einen Kampf unterbrechen
+                    oder beenden.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<footer>
+    <strong>BOXING WORLD</strong>
+    <p>Die Welt des Boxens an einem Ort.</p>
+    <p>© 2026 BOXING WORLD | Alle Rechte vorbehalten</p>
+</footer>
+
+
+<script>
+const pages = document.querySelectorAll(".page");
+const links = document.querySelectorAll("nav a");
+
+function showPage() {
+    let page = location.hash.replace("#", "") || "home";
+
+    if (!document.getElementById(page)) {
+        page = "home";
+    }
+
+    pages.forEach(section => {
+        section.classList.toggle("active", section.id === page);
+    });
+
+    links.forEach(link => {
+        link.classList.toggle("active", link.dataset.page === page);
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+window.addEventListener("hashchange", showPage);
+window.addEventListener("DOMContentLoaded", showPage);
+</script>
+
+</body>
+</html>
